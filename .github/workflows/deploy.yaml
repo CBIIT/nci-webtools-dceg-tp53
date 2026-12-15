@@ -49,6 +49,7 @@ jobs:
         env:
           VPC: ${{ secrets.VPC }}
           SUBNET: ${{ secrets.SUBNET }}
+          APP_VERSION: ${{ env.APP_VERSION }}
 
       - id: deploy
         name: "Deploy App - ${{ github.event.inputs.environment }}"

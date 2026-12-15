@@ -16,7 +16,7 @@
 import logging
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from flask import (
     Flask,
     render_template,
@@ -56,7 +56,7 @@ logger = logging.getLogger("main_logger")
 
 def parse_version_and_date(version_string, build_date=None):
     if not version_string:
-        today = datetime.utcnow().strftime("%Y-%m-%d")
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         return {"version": "dev", "date": today}
 
     semver_match = re.search(r"(\d+\.\d+\.\d+)(_dev)?", version_string)
@@ -80,7 +80,7 @@ def parse_version_and_date(version_string, build_date=None):
         if date_match:
             date = f"{date_match.group(1)}-{date_match.group(2)}-{date_match.group(3)}"
         else:
-            date = datetime.utcnow().strftime("%Y-%m-%d")
+            date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     return {"version": version, "date": date}
 
