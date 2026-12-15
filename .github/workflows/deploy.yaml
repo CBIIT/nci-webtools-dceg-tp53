@@ -23,13 +23,14 @@ jobs:
 
       - name: "Set app version"
         run: |
+          TIMESTAMP=$(date -u +"%Y%m%d")
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             echo "APP_VERSION=${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
           else
-            TIMESTAMP=$(date -u +"%Y%m%d")
             REF_SLUG=$(echo "${GITHUB_REF_NAME}" | tr '/ ' '--' | tr -cd '[:alnum:]_.-')
             echo "APP_VERSION=${REF_SLUG}_${TIMESTAMP}" >> "$GITHUB_ENV"
           fi
+          echo "APP_BUILD_DATE=${TIMESTAMP}" >> "$GITHUB_ENV"
 
       # Set up Google Cloud SDK
       - name: "Set up Google Cloud SDK"
@@ -50,6 +51,7 @@ jobs:
           VPC: ${{ secrets.VPC }}
           SUBNET: ${{ secrets.SUBNET }}
           APP_VERSION: ${{ env.APP_VERSION }}
+          APP_BUILD_DATE: ${{ env.APP_BUILD_DATE }}
 
       - id: deploy
         name: "Deploy App - ${{ github.event.inputs.environment }}"
